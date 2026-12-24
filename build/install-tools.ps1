@@ -23,11 +23,17 @@ function Assert-Microsoft([string]$file) {
     }
 }
 
-function Install-Package([string]$path) {
+function Install-Package([string]$path, [string]$patch) {
     $file = Join-Path $packages $path
     Assert-Microsoft $file
+    $extra = ''
+    if ($patch) {
+        $patchFile = Join-Path $packages $patch
+        Assert-Microsoft $patchFile
+        $extra = "PATCH=`"$patchFile`""
+    }
     $log = Join-Path $temp ((Split-Path $path -Leaf) + '.log')
-    $run = Start-Process msiexec.exe -Wait -PassThru -ArgumentList "/i `"$file`" /qn /norestart /l*v `"$log`""
+    $run = Start-Process msiexec.exe -Wait -PassThru -ArgumentList "/i `"$file`" $extra /qn /norestart /l*v `"$log`""
     Write-Host ("{0,6}  {1}" -f $run.ExitCode, $path)
     if ($run.ExitCode -notin 0, 1638, 3010) {
         Select-String -Path $log -Pattern 'Return value 3', 'error \d{4}' -Context 6, 0 | Select-Object -First 3 | Out-Host
@@ -56,7 +62,9 @@ $run = Start-Process $buildTools -Wait -PassThru -ArgumentList '/Full /Quiet /No
 Write-Host ("{0,6}  Build Tools 2015" -f $run.ExitCode)
 if ($run.ExitCode -notin 0, 3010) { throw 'Could not install Build Tools 2015' }
 
-Install-Package 'Win81_SDK\Windows Software Development Kit for Windows Store Apps-x86_en-us.msi'
+# Without the update MakePri does not know the 240% scale of Windows Phone.
+$storeSdk = 'Win81_SDK\Windows Software Development Kit for Windows Store Apps-x86_en-us'
+Install-Package "$storeSdk.msi" "$storeSdk.msp"
 Install-Package 'WindowsPhone81SDK\WindowsPhoneSdk-Desktop.msi'
 Install-Package 'WindowsPhone81SDK\WindowsPhoneSdk-x86.msi'
 Install-Package 'WindowsPhone81SDK\WindowsPhoneSdk-ARM.msi'
