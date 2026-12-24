@@ -47,8 +47,15 @@ function Copy-MSBuildFiles([string]$path) {
     Write-Host "copied  $path"
 }
 
-Install-Package 'BuildTools_MSBuild_x86\BuildTools_MSBuild.msi'
-Install-Package 'BuildTools_MSBuildResMsi_x86\BuildTools_MSBuildResMsi.msi'
+# MSBuild 14 has a separate installer: the package inside the image refuses to work without the IDE setup.
+$buildTools = Join-Path $temp 'BuildTools_Full.exe'
+curl.exe --location --fail --silent --show-error --retry 5 --output $buildTools `
+    'https://download.microsoft.com/download/E/E/D/EEDF18A8-4AED-4CE0-BEBE-70A83094FC5A/BuildTools_Full.exe'
+Assert-Microsoft $buildTools
+$run = Start-Process $buildTools -Wait -PassThru -ArgumentList '/Full /Quiet /NoRestart'
+Write-Host ("{0,6}  Build Tools 2015" -f $run.ExitCode)
+if ($run.ExitCode -notin 0, 3010) { throw 'Could not install Build Tools 2015' }
+
 Install-Package 'Win81_SDK\Windows Software Development Kit for Windows Store Apps-x86_en-us.msi'
 Install-Package 'WindowsPhone81SDK\WindowsPhoneSdk-Desktop.msi'
 Install-Package 'WindowsPhone81SDK\WindowsPhoneSdk-x86.msi'
