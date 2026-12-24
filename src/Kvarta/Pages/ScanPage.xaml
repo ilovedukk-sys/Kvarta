@@ -1,0 +1,14 @@
+<common:PageBase
+    x:Class="Kvarta.Pages.ScanPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Kvarta.Common"
+    Background="Black">
+
+    <Grid>
+        <CaptureElement x:Name="Preview" Stretch="UniformToFill" />
+        <Border VerticalAlignment="Bottom" Background="#CC000000" Padding="19,14,19,18">
+            <TextBlock x:Uid="ScanHint" Foreground="White" TextWrapping="Wrap" Style="{StaticResource TextStyle}" />
+        </Border>
+    </Grid>
+</common:PageBase>

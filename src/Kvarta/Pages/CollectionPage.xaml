@@ -1,0 +1,83 @@
+<common:TrackPage
+    x:Class="Kvarta.Pages.CollectionPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Kvarta.Common"
+    xmlns:controls="using:Kvarta.Controls"
+    NavigationCacheMode="Enabled"
+    Background="{ThemeResource PageBrush}">
+
+    <Page.BottomAppBar>
+        <CommandBar>
+            <AppBarButton x:Uid="CommandSearch" Icon="Find" Click="OnSearch" />
+            <AppBarButton x:Uid="CommandRefreshIcon" Icon="Refresh" Click="OnRefresh" />
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Pivot x:Name="Sections" x:Uid="CollectionTitle" SelectionChanged="OnSectionChanged">
+        <PivotItem x:Uid="PivotPlaylists" Tag="playlists">
+            <Grid>
+                <ListView x:Name="Playlists" ItemTemplate="{StaticResource CoverRowTemplate}" SelectionMode="None"
+                          IsItemClickEnabled="True" ItemClick="OnCover" />
+                <TextBlock x:Name="NoPlaylists" x:Uid="NoPlaylists" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+            </Grid>
+        </PivotItem>
+
+        <PivotItem x:Uid="PivotAlbums" Tag="albums">
+            <Grid>
+                <SemanticZoom x:Name="AlbumZoom">
+                    <SemanticZoom.ZoomedInView>
+                        <ListView x:Name="AlbumList" SelectionMode="None"
+                                  ItemTemplate="{StaticResource CoverRowTemplate}" IsItemClickEnabled="True" ItemClick="OnCover">
+                            <ListView.GroupStyle>
+                                <GroupStyle HidesIfEmpty="True" HeaderTemplate="{StaticResource LetterHeaderTemplate}" />
+                            </ListView.GroupStyle>
+                        </ListView>
+                    </SemanticZoom.ZoomedInView>
+                    <SemanticZoom.ZoomedOutView>
+                        <GridView x:Name="AlbumLetters" ItemTemplate="{StaticResource LetterTemplate}" Background="{ThemeResource PageBrush}">
+                            <GridView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ItemsWrapGrid Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </GridView.ItemsPanel>
+                        </GridView>
+                    </SemanticZoom.ZoomedOutView>
+                </SemanticZoom>
+                <TextBlock x:Name="NoAlbums" x:Uid="NoAlbums" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+            </Grid>
+        </PivotItem>
+
+        <PivotItem x:Uid="PivotArtists" Tag="artists">
+            <Grid>
+                <SemanticZoom x:Name="ArtistZoom">
+                    <SemanticZoom.ZoomedInView>
+                        <ListView x:Name="ArtistList" SelectionMode="None"
+                                  ItemTemplate="{StaticResource CoverRowTemplate}" IsItemClickEnabled="True" ItemClick="OnCover">
+                            <ListView.GroupStyle>
+                                <GroupStyle HidesIfEmpty="True" HeaderTemplate="{StaticResource LetterHeaderTemplate}" />
+                            </ListView.GroupStyle>
+                        </ListView>
+                    </SemanticZoom.ZoomedInView>
+                    <SemanticZoom.ZoomedOutView>
+                        <GridView x:Name="ArtistLetters" ItemTemplate="{StaticResource LetterTemplate}" Background="{ThemeResource PageBrush}">
+                            <GridView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ItemsWrapGrid Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </GridView.ItemsPanel>
+                        </GridView>
+                    </SemanticZoom.ZoomedOutView>
+                </SemanticZoom>
+                <TextBlock x:Name="NoArtists" x:Uid="NoArtists" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+            </Grid>
+        </PivotItem>
+
+        <PivotItem x:Uid="PivotSongs" Tag="songs">
+            <Grid>
+                <controls:TrackList x:Name="Songs" ItemTemplate="{StaticResource SongTemplate}" Action="OnSong" />
+                <TextBlock x:Name="NoSongs" x:Uid="NoSongs" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+            </Grid>
+        </PivotItem>
+    </Pivot>
+</common:TrackPage>

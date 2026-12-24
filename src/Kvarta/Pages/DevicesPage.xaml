@@ -1,0 +1,42 @@
+<common:PageBase
+    x:Class="Kvarta.Pages.DevicesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Kvarta.Common"
+    Background="{ThemeResource PageBrush}">
+
+    <Page.BottomAppBar>
+        <CommandBar>
+            <AppBarButton x:Uid="CommandRefreshIcon" Icon="Refresh" Click="OnRefresh" />
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Uid="DevicesTitle" Style="{StaticResource PageTitleStyle}" />
+        <StackPanel x:Name="VolumeBox" Grid.Row="1" Margin="19,0" Visibility="Collapsed">
+            <TextBlock x:Uid="VolumeLabel" Style="{StaticResource SubtleStyle}" />
+            <Slider x:Name="Volume" Margin="0,-4,0,0" />
+        </StackPanel>
+        <ListView x:Name="Devices" Grid.Row="2" Padding="19,0" SelectionMode="None" IsItemClickEnabled="True" ItemClick="OnDevice">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="0,0,0,22" Opacity="{Binding CanUse, Converter={StaticResource Dim}}">
+                        <TextBlock Text="{Binding Name}" FontSize="30" LineHeight="36" Style="{StaticResource TitleStyle}"
+                                   Visibility="{Binding IsActive, Converter={StaticResource Visible}, ConverterParameter=not}" />
+                        <TextBlock Text="{Binding Name}" FontSize="30" LineHeight="36" FontWeight="Light" Style="{StaticResource AccentStyle}"
+                                   Visibility="{Binding IsActive, Converter={StaticResource Visible}}" />
+                        <TextBlock Text="{Binding Kind}" Style="{StaticResource SubtleStyle}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            <ListView.Footer>
+                <TextBlock x:Uid="DevicesHint" Foreground="{ThemeResource SubtleBrush}" Style="{StaticResource ParagraphStyle}" />
+            </ListView.Footer>
+        </ListView>
+    </Grid>
+</common:PageBase>

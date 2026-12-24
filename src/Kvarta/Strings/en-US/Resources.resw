@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PluralRule" xml:space="preserve"><value>en</value></data>
+  <data name="SectionCollection.Header" xml:space="preserve"><value>collection</value></data>
+  <data name="SectionNow.Header" xml:space="preserve"><value>now</value></data>
+  <data name="SectionRecent.Header" xml:space="preserve"><value>recent</value></data>
+  <data name="SectionPinned.Header" xml:space="preserve"><value>pinned</value></data>
+  <data name="MenuPlaylists.Text" xml:space="preserve"><value>playlists</value></data>
+  <data name="MenuAlbums.Text" xml:space="preserve"><value>albums</value></data>
+  <data name="MenuArtists.Text" xml:space="preserve"><value>artists</value></data>
+  <data name="MenuSongs.Text" xml:space="preserve"><value>songs</value></data>
+  <data name="MenuSearch.Text" xml:space="preserve"><value>search</value></data>
+  <data name="PivotPlaylists.Header" xml:space="preserve"><value>playlists</value></data>
+  <data name="PivotAlbums.Header" xml:space="preserve"><value>albums</value></data>
+  <data name="PivotArtists.Header" xml:space="preserve"><value>artists</value></data>
+  <data name="PivotSongs.Header" xml:space="preserve"><value>songs</value></data>
+  <data name="PivotSingles.Header" xml:space="preserve"><value>singles</value></data>
+  <data name="CollectionTitle.Title" xml:space="preserve"><value>COLLECTION</value></data>
+  <data name="NothingPlays.Text" xml:space="preserve"><value>Nothing is playing. Open Spotify on a computer, a speaker or another phone and choose music here.</value></data>
+  <data name="NothingPlaysShort" xml:space="preserve"><value>nothing is playing</value></data>
+  <data name="ChooseDevice.Text" xml:space="preserve"><value>choose where to play</value></data>
+  <data name="NothingPinned.Text" xml:space="preserve"><value>Albums, artists and playlists that you pin will be here.</value></data>
+  <data name="PlaysOn" xml:space="preserve"><value>playing on {0}</value></data>
+  <data name="PausedOn" xml:space="preserve"><value>paused on {0}</value></data>
+  <data name="CommandSearch.Label" xml:space="preserve"><value>search</value></data>
+  <data name="CommandDevices.Label" xml:space="preserve"><value>devices</value></data>
+  <data name="CommandRefresh.Label" xml:space="preserve"><value>refresh</value></data>
+  <data name="CommandRefreshIcon.Label" xml:space="preserve"><value>refresh</value></data>
+  <data name="CommandSettings.Label" xml:space="preserve"><value>settings</value></data>
+  <data name="CommandPlay.Label" xml:space="preserve"><value>play</value></data>
+  <data name="CommandShuffle.Label" xml:space="preserve"><value>shuffle</value></data>
+  <data name="CommandQueue.Label" xml:space="preserve"><value>queue</value></data>
+  <data name="CommandArtist.Label" xml:space="preserve"><value>go to artist</value></data>
+  <data name="CommandPinToStart.Label" xml:space="preserve"><value>pin to start</value></data>
+  <data name="CommandSave" xml:space="preserve"><value>save</value></data>
+  <data name="CommandUnsave" xml:space="preserve"><value>remove</value></data>
+  <data name="CommandFollow" xml:space="preserve"><value>follow</value></data>
+  <data name="CommandUnfollow" xml:space="preserve"><value>unfollow</value></data>
+  <data name="CommandPin" xml:space="preserve"><value>pin</value></data>
+  <data name="CommandUnpin" xml:space="preserve"><value>unpin</value></data>
+  <data name="MenuEnqueue" xml:space="preserve"><value>add to queue</value></data>
+  <data name="MenuSave" xml:space="preserve"><value>add to collection</value></data>
+  <data name="MenuAlbum" xml:space="preserve"><value>go to album</value></data>
+  <data name="MenuArtist" xml:space="preserve"><value>go to artist</value></data>
+  <data name="Enqueued" xml:space="preserve"><value>Added to the queue</value></data>
+  <data name="Saved" xml:space="preserve"><value>Added to your collection</value></data>
+  <data name="NoPlaylists.Text" xml:space="preserve"><value>No playlists yet.</value></data>
+  <data name="NoAlbums.Text" xml:space="preserve"><value>No saved albums yet.</value></data>
+  <data name="NoArtists.Text" xml:space="preserve"><value>You do not follow anyone yet.</value></data>
+  <data name="NoSongs.Text" xml:space="preserve"><value>No liked songs yet.</value></data>
+  <data name="NoArtistAlbums.Text" xml:space="preserve"><value>No albums.</value></data>
+  <data name="NoArtistSingles.Text" xml:space="preserve"><value>No singles.</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>song, artist or album</value></data>
+  <data name="NothingFound1.Text" xml:space="preserve"><value>Nothing found.</value></data>
+  <data name="NothingFound2.Text" xml:space="preserve"><value>Nothing found.</value></data>
+  <data name="NothingFound3.Text" xml:space="preserve"><value>Nothing found.</value></data>
+  <data name="NothingFound4.Text" xml:space="preserve"><value>Nothing found.</value></data>
+  <data name="KindAlbum" xml:space="preserve"><value>ALBUM</value></data>
+  <data name="KindPlaylist" xml:space="preserve"><value>PLAYLIST</value></data>
+  <data name="SongsOne" xml:space="preserve"><value>{0} song</value></data>
+  <data name="SongsFew" xml:space="preserve"><value>{0} songs</value></data>
+  <data name="SongsMany" xml:space="preserve"><value>{0} songs</value></data>
+  <data name="HiddenPlaylist.Text" xml:space="preserve"><value>Spotify does not show the songs of this playlist to other apps, but you can still play it.</value></data>
+  <data name="NextSong" xml:space="preserve"><value>next: {0}</value></data>
+  <data name="ButtonPrevious.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>previous</value></data>
+  <data name="ButtonPlay.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>play or pause</value></data>
+  <data name="ButtonNext.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>next</value></data>
+  <data name="ButtonShuffle.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>shuffle</value></data>
+  <data name="ButtonRepeat.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>repeat</value></data>
+  <data name="ScreenStaysOn" xml:space="preserve"><value>keep screen on</value></data>
+  <data name="ScreenMayTurnOff" xml:space="preserve"><value>let the screen turn off</value></data>
+  <data name="QueueTitle.Text" xml:space="preserve"><value>queue</value></data>
+  <data name="QueueEmpty.Text" xml:space="preserve"><value>The queue is empty.</value></data>
+  <data name="DevicesTitle.Text" xml:space="preserve"><value>play on</value></data>
+  <data name="VolumeLabel.Text" xml:space="preserve"><value>volume</value></data>
+  <data name="DevicesHint.Text" xml:space="preserve"><value>Device missing? Open Spotify on it with the same account and tap “refresh”.</value></data>
+  <data name="DeviceComputer" xml:space="preserve"><value>computer</value></data>
+  <data name="DeviceSmartphone" xml:space="preserve"><value>phone</value></data>
+  <data name="DeviceSpeaker" xml:space="preserve"><value>speaker</value></data>
+  <data name="DeviceTV" xml:space="preserve"><value>TV</value></data>
+  <data name="DeviceTablet" xml:space="preserve"><value>tablet</value></data>
+  <data name="DeviceGameConsole" xml:space="preserve"><value>game console</value></data>
+  <data name="DeviceCastVideo" xml:space="preserve"><value>Chromecast</value></data>
+  <data name="DeviceCastAudio" xml:space="preserve"><value>Chromecast Audio</value></data>
+  <data name="DeviceAVR" xml:space="preserve"><value>receiver</value></data>
+  <data name="DeviceSTB" xml:space="preserve"><value>set-top box</value></data>
+  <data name="DeviceAudioDongle" xml:space="preserve"><value>audio adapter</value></data>
+  <data name="DeviceAutomobile" xml:space="preserve"><value>car</value></data>
+  <data name="WelcomeText.Text" xml:space="preserve"><value>Kvarta controls your music on Spotify. The sound comes from a computer, a speaker or another phone with Spotify open. Premium is required.</value></data>
+  <data name="WelcomeStep1.Text" xml:space="preserve"><value>1. On your computer run start.cmd from the tools\pairing folder.</value></data>
+  <data name="WelcomeStep2.Text" xml:space="preserve"><value>2. Sign in to Spotify on the page that opens.</value></data>
+  <data name="WelcomeStep3.Text" xml:space="preserve"><value>3. Point the phone camera at the code.</value></data>
+  <data name="ScanButton.Content" xml:space="preserve"><value>scan code</value></data>
+  <data name="WifiButton.Content" xml:space="preserve"><value>send over Wi-Fi</value></data>
+  <data name="ScanHint.Text" xml:space="preserve"><value>Point the camera at the code on the computer screen and hold still for a second or two.</value></data>
+  <data name="WifiTitle.Text" xml:space="preserve"><value>over Wi-Fi</value></data>
+  <data name="WifiText.Text" xml:space="preserve"><value>On the sign-in page open “Send over Wi-Fi” and type the address and the code. The phone and the computer must be on the same network.</value></data>
+  <data name="WifiAddressLabel.Text" xml:space="preserve"><value>phone address</value></data>
+  <data name="WifiCodeLabel.Text" xml:space="preserve"><value>code</value></data>
+  <data name="WifiOff" xml:space="preserve"><value>no Wi-Fi</value></data>
+  <data name="SettingsTitle.Title" xml:space="preserve"><value>SETTINGS</value></data>
+  <data name="PivotPlayer.Header" xml:space="preserve"><value>player</value></data>
+  <data name="PivotAccount.Header" xml:space="preserve"><value>account</value></data>
+  <data name="PivotAbout.Header" xml:space="preserve"><value>about</value></data>
+  <data name="SwitchScreen.Header" xml:space="preserve"><value>Keep the screen on in the player</value></data>
+  <data name="SwitchLock.Header" xml:space="preserve"><value>Buttons on the lock screen</value></data>
+  <data name="LockText.Text" xml:space="preserve"><value>Experimental. The phone plays silence in the background: the battery drains faster and other music on the phone stops. The buttons go away after 10 minutes of pause.</value></data>
+  <data name="SignOutButton.Content" xml:space="preserve"><value>sign out</value></data>
+  <data name="SignInExpires" xml:space="preserve"><value>The sign-in is valid until {0}. After that Spotify asks to sign in again.</value></data>
+  <data name="Version" xml:space="preserve"><value>version {0}</value></data>
+  <data name="AboutText.Text" xml:space="preserve"><value>An independent app, not affiliated with or endorsed by Spotify AB. Music data and covers are provided by Spotify.</value></data>
+  <data name="LicensesText.Text" xml:space="preserve"><value>Uses Bouncy Castle (MIT), Json.NET (MIT) and ZXing.Net (Apache 2.0).</value></data>
+  <data name="ErrorNetwork" xml:space="preserve"><value>Cannot reach Spotify. Check your connection.</value></data>
+  <data name="ErrorClock" xml:space="preserve"><value>Check the date and time on the phone: they prevent a secure connection.</value></data>
+  <data name="ErrorCertificate" xml:space="preserve"><value>The server could not prove that it belongs to Spotify. Try another network.</value></data>
+  <data name="ErrorPremium" xml:space="preserve"><value>Spotify Premium is required to control playback.</value></data>
+  <data name="ErrorNoDevice" xml:space="preserve"><value>There is no device to play on.</value></data>
+  <data name="ErrorNotAllowed" xml:space="preserve"><value>Spotify does not allow this right now.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>This is no longer on Spotify.</value></data>
+  <data name="ErrorServer" xml:space="preserve"><value>Spotify is having trouble. Try again a little later.</value></data>
+  <data name="ErrorTooMany" xml:space="preserve"><value>Too many requests. Spotify asks to wait, minutes: {0}.</value></data>
+  <data name="ErrorOther" xml:space="preserve"><value>That did not work: {0}</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>This song is not available on Spotify.</value></data>
+  <data name="ErrorSignInEnded" xml:space="preserve"><value>The sign-in has ended. Sign in to Spotify again.</value></data>
+  <data name="ErrorDeviceLocked" xml:space="preserve"><value>This device cannot be controlled from other apps.</value></data>
+  <data name="ErrorCamera" xml:space="preserve"><value>The camera is not available. Try sending over Wi-Fi.</value></data>
+  <data name="ErrorOtherCode" xml:space="preserve"><value>This is a different QR code. The one from the Kvarta page is needed.</value></data>
+</root>

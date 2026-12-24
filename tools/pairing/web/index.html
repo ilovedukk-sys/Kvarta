@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Kvarta</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>kvarta</header>
+<main>
+  <section id="setup" hidden>
+    <h1 data-t="setupTitle"></h1>
+    <ol>
+      <li><span data-t="setup1"></span> <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a></li>
+      <li><span data-t="setup2"></span> <code id="redirect"></code> <button type="button" class="small" id="copy" data-t="copy"></button></li>
+      <li data-t="setup3"></li>
+    </ol>
+    <form id="login">
+      <label for="client">Client ID</label>
+      <input id="client" autocomplete="off" spellcheck="false" maxlength="32" required>
+      <p class="error" id="setupError" role="alert"></p>
+      <button data-t="signIn"></button>
+    </form>
+  </section>
+
+  <section id="wait" hidden><h1 data-t="waitTitle"></h1></section>
+
+  <section id="done" hidden>
+    <h1 data-t="doneTitle"></h1>
+    <p data-t="doneText"></p>
+    <div id="qr" role="img"></div>
+    <details>
+      <summary data-t="wifi"></summary>
+      <p data-t="wifiText"></p>
+      <form id="send">
+        <label for="address" data-t="address"></label>
+        <input id="address" placeholder="192.168.1.23" autocomplete="off" required>
+        <label for="code" data-t="code"></label>
+        <input id="code" autocomplete="off" spellcheck="false" maxlength="12" required>
+        <p id="sendResult" role="status"></p>
+        <button data-t="sendButton"></button>
+      </form>
+    </details>
+  </section>
+
+  <section id="failed" hidden>
+    <h1 data-t="failedTitle"></h1>
+    <p id="failedText"></p>
+    <button type="button" id="again" data-t="again"></button>
+  </section>
+</main>
+<script src="/qrcode.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

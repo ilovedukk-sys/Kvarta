@@ -1,0 +1,53 @@
+<common:PageBase
+    x:Class="Kvarta.Pages.ArtistPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Kvarta.Common"
+    NavigationCacheMode="Enabled"
+    Background="{ThemeResource PageBrush}">
+
+    <Page.BottomAppBar>
+        <CommandBar>
+            <AppBarButton x:Uid="CommandPlay" Icon="Play" Click="OnPlay" />
+            <AppBarButton x:Name="FollowButton" Icon="Add" Click="OnFollow" IsEnabled="False" />
+            <AppBarButton x:Name="PinButton" Icon="Pin" Click="OnPin" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton x:Uid="CommandPinToStart" Click="OnPinToStart" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Margin="19,12,19,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Width="120" Height="120" Background="{ThemeResource SurfaceBrush}">
+                <Image x:Name="Portrait" Stretch="UniformToFill" />
+            </Border>
+            <TextBlock x:Name="NameText" Grid.Column="1" Margin="14,0,0,-4" VerticalAlignment="Bottom" TextWrapping="Wrap"
+                       MaxLines="3" Style="{StaticResource TitleStyle}" />
+        </Grid>
+        <Pivot Grid.Row="1">
+            <PivotItem x:Uid="PivotAlbums">
+                <Grid>
+                    <ListView x:Name="Albums" ItemTemplate="{StaticResource CoverRowTemplate}" SelectionMode="None"
+                              IsItemClickEnabled="True" ItemClick="OnCover" />
+                    <TextBlock x:Name="NoAlbums" x:Uid="NoArtistAlbums" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+                </Grid>
+            </PivotItem>
+            <PivotItem x:Uid="PivotSingles">
+                <Grid>
+                    <ListView x:Name="Singles" ItemTemplate="{StaticResource CoverRowTemplate}" SelectionMode="None"
+                              IsItemClickEnabled="True" ItemClick="OnCover" />
+                    <TextBlock x:Name="NoSingles" x:Uid="NoArtistSingles" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+                </Grid>
+            </PivotItem>
+        </Pivot>
+    </Grid>
+</common:PageBase>

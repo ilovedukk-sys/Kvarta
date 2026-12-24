@@ -1,0 +1,47 @@
+<common:TrackPage
+    x:Class="Kvarta.Pages.SearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Kvarta.Common"
+    xmlns:controls="using:Kvarta.Controls"
+    NavigationCacheMode="Enabled"
+    Background="{ThemeResource PageBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBox x:Name="Query" x:Uid="SearchBox" Margin="19,12,19,0" InputScope="Search" IsTextPredictionEnabled="False"
+                 TextChanged="OnTextChanged" KeyDown="OnKeyDown" />
+        <Pivot x:Name="Results" Grid.Row="1" Visibility="Collapsed">
+            <PivotItem x:Uid="PivotSongs">
+                <Grid>
+                    <controls:TrackList x:Name="Songs" ItemTemplate="{StaticResource SongTemplate}" Action="OnSong" />
+                    <TextBlock x:Name="NoSongs" x:Uid="NothingFound1" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+                </Grid>
+            </PivotItem>
+            <PivotItem x:Uid="PivotArtists">
+                <Grid>
+                    <ListView x:Name="Artists" ItemTemplate="{StaticResource CoverRowTemplate}" SelectionMode="None"
+                              IsItemClickEnabled="True" ItemClick="OnCover" />
+                    <TextBlock x:Name="NoArtists" x:Uid="NothingFound2" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+                </Grid>
+            </PivotItem>
+            <PivotItem x:Uid="PivotAlbums">
+                <Grid>
+                    <ListView x:Name="Albums" ItemTemplate="{StaticResource CoverRowTemplate}" SelectionMode="None"
+                              IsItemClickEnabled="True" ItemClick="OnCover" />
+                    <TextBlock x:Name="NoAlbums" x:Uid="NothingFound3" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+                </Grid>
+            </PivotItem>
+            <PivotItem x:Uid="PivotPlaylists">
+                <Grid>
+                    <ListView x:Name="Playlists" ItemTemplate="{StaticResource CoverRowTemplate}" SelectionMode="None"
+                              IsItemClickEnabled="True" ItemClick="OnCover" />
+                    <TextBlock x:Name="NoPlaylists" x:Uid="NothingFound4" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+                </Grid>
+            </PivotItem>
+        </Pivot>
+    </Grid>
+</common:TrackPage>

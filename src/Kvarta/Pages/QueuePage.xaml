@@ -1,0 +1,18 @@
+<common:TrackPage
+    x:Class="Kvarta.Pages.QueuePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Kvarta.Common"
+    xmlns:controls="using:Kvarta.Controls"
+    Background="{ThemeResource PageBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Uid="QueueTitle" Style="{StaticResource PageTitleStyle}" />
+        <controls:TrackList x:Name="Songs" Grid.Row="1" Padding="19,0" ItemTemplate="{StaticResource SongTemplate}" Action="OnSong" />
+        <TextBlock x:Name="Empty" x:Uid="QueueEmpty" Grid.Row="1" Margin="19,0" Visibility="Collapsed" Style="{StaticResource ParagraphStyle}" />
+    </Grid>
+</common:TrackPage>

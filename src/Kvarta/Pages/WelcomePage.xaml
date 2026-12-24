@@ -1,0 +1,22 @@
+<common:PageBase
+    x:Class="Kvarta.Pages.WelcomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Kvarta.Common"
+    Background="{ThemeResource PageBrush}">
+
+    <ScrollViewer>
+        <StackPanel>
+            <TextBlock Text="kvarta" FontSize="150" LineHeight="150" CharacterSpacing="-40" Margin="-8,-34,-200,0"
+                       Foreground="{ThemeResource PhoneAccentBrush}" Style="{StaticResource PageTitleStyle}" />
+            <StackPanel Margin="19,8,19,24">
+                <TextBlock x:Uid="WelcomeText" Style="{StaticResource ParagraphStyle}" />
+                <TextBlock x:Uid="WelcomeStep1" Style="{StaticResource ParagraphStyle}" />
+                <TextBlock x:Uid="WelcomeStep2" Style="{StaticResource ParagraphStyle}" />
+                <TextBlock x:Uid="WelcomeStep3" Style="{StaticResource ParagraphStyle}" />
+                <Button x:Uid="ScanButton" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="OnScan" />
+                <Button x:Uid="WifiButton" HorizontalAlignment="Stretch" Click="OnWifi" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</common:PageBase>

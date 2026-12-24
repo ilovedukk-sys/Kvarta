@@ -1,0 +1,36 @@
+<common:PageBase
+    x:Class="Kvarta.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Kvarta.Common"
+    Background="{ThemeResource PageBrush}">
+
+    <Pivot x:Uid="SettingsTitle">
+        <PivotItem x:Uid="PivotPlayer">
+            <ScrollViewer>
+                <StackPanel>
+                    <ToggleSwitch x:Name="ScreenSwitch" x:Uid="SwitchScreen" Toggled="OnScreen" />
+                    <ToggleSwitch x:Name="LockSwitch" x:Uid="SwitchLock" Margin="0,12,0,0" Toggled="OnLock" />
+                    <TextBlock x:Uid="LockText" Foreground="{ThemeResource SubtleBrush}" Style="{StaticResource ParagraphStyle}" />
+                </StackPanel>
+            </ScrollViewer>
+        </PivotItem>
+        <PivotItem x:Uid="PivotAccount">
+            <StackPanel>
+                <TextBlock x:Name="NameText" FontSize="34" Style="{StaticResource TitleStyle}" />
+                <TextBlock x:Name="ExpiresText" Margin="0,4,0,24" TextWrapping="Wrap" Style="{StaticResource SubtleStyle}" />
+                <Button x:Uid="SignOutButton" Click="OnSignOut" />
+            </StackPanel>
+        </PivotItem>
+        <PivotItem x:Uid="PivotAbout">
+            <ScrollViewer>
+                <StackPanel>
+                    <TextBlock Text="kvarta" FontSize="42" LineHeight="48" Style="{StaticResource TitleStyle}" />
+                    <TextBlock x:Name="VersionText" Margin="0,0,0,16" Style="{StaticResource SubtleStyle}" />
+                    <TextBlock x:Uid="AboutText" Style="{StaticResource ParagraphStyle}" />
+                    <TextBlock x:Uid="LicensesText" Style="{StaticResource ParagraphStyle}" />
+                </StackPanel>
+            </ScrollViewer>
+        </PivotItem>
+    </Pivot>
+</common:PageBase>

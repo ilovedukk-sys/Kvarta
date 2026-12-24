@@ -1,0 +1,34 @@
+:root { --accent: #e3008c; color-scheme: dark; }
+* { box-sizing: border-box; border-radius: 0; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: hidden; background: #000; color: #fff;
+  font: 300 18px/1.5 "Segoe UI", "Segoe WP", system-ui, sans-serif;
+}
+header {
+  font-size: clamp(90px, 17vw, 220px); font-weight: 200; line-height: 1; letter-spacing: -.05em;
+  margin: -.12em 0 .15em -.06em; color: var(--accent); white-space: nowrap; user-select: none;
+}
+main { max-width: 640px; padding: 0 24px 64px clamp(24px, 6vw, 96px); box-sizing: content-box; }
+h1 { font-size: 38px; font-weight: 200; line-height: 1.15; margin: 0 0 20px; text-transform: lowercase; }
+ol { padding-left: 1.2em; } li { margin-bottom: 12px; }
+a { color: var(--accent); }
+code { background: #1f1f1f; padding: 3px 8px; font: 16px Consolas, monospace; overflow-wrap: anywhere; }
+label { display: block; margin: 18px 0 6px; color: #aaa; }
+input {
+  width: 100%; padding: 9px 11px; background: #ccc; color: #000; border: 3px solid #ccc;
+  font: 400 18px Consolas, monospace;
+}
+input:focus { outline: none; border-color: var(--accent); background: #fff; }
+button {
+  margin-top: 18px; padding: 8px 22px; background: #000; color: #fff; border: 3px solid #fff;
+  font: 400 18px "Segoe UI", system-ui, sans-serif; cursor: pointer;
+}
+button:hover, button:focus-visible { border-color: var(--accent); outline: none; }
+button:active { background: var(--accent); }
+button:disabled { opacity: .4; cursor: default; }
+button.small { margin: 0; padding: 1px 12px; font-size: 15px; border-width: 2px; }
+summary { cursor: pointer; margin-top: 28px; }
+p { margin: 12px 0; } .error { color: #ff8a80; min-height: 0; }
+#qr { background: #fff; width: min(420px, 100%); aspect-ratio: 1; padding: 0; }
+#qr svg { display: block; width: 100%; height: 100%; }

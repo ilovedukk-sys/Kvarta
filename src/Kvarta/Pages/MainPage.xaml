@@ -1,0 +1,105 @@
+<common:PageBase
+    x:Class="Kvarta.Pages.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Kvarta.Common"
+    NavigationCacheMode="Required"
+    Background="{ThemeResource PageBrush}">
+
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Minimal">
+            <AppBarButton x:Uid="CommandSearch" Icon="Find" Click="OnSearch" />
+            <AppBarButton x:Uid="CommandDevices" Icon="Volume" Click="OnDevices" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton x:Uid="CommandRefresh" Click="OnRefresh" />
+                <AppBarButton x:Uid="CommandSettings" Click="OnSettings" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Hub x:Name="Panorama">
+        <Hub.HeaderTemplate>
+            <DataTemplate>
+                <!-- Larger than the screen on purpose: the word runs out of view and follows the sections more slowly. -->
+                <TextBlock Text="kvarta" FontSize="150" LineHeight="150" CharacterSpacing="-40" Margin="-8,-34,-200,-22"
+                           Style="{StaticResource PageTitleStyle}" />
+            </DataTemplate>
+        </Hub.HeaderTemplate>
+
+        <HubSection x:Uid="SectionCollection">
+            <DataTemplate>
+                <StackPanel Margin="0,-6,0,0">
+                    <Button Tag="playlists" Click="OnCollection" Padding="0,5" Style="{StaticResource PlainButtonStyle}">
+                        <TextBlock x:Uid="MenuPlaylists" FontSize="42" LineHeight="48" Style="{StaticResource TitleStyle}" />
+                    </Button>
+                    <Button Tag="albums" Click="OnCollection" Padding="0,5" Style="{StaticResource PlainButtonStyle}">
+                        <TextBlock x:Uid="MenuAlbums" FontSize="42" LineHeight="48" Style="{StaticResource TitleStyle}" />
+                    </Button>
+                    <Button Tag="artists" Click="OnCollection" Padding="0,5" Style="{StaticResource PlainButtonStyle}">
+                        <TextBlock x:Uid="MenuArtists" FontSize="42" LineHeight="48" Style="{StaticResource TitleStyle}" />
+                    </Button>
+                    <Button Tag="songs" Click="OnCollection" Padding="0,5" Style="{StaticResource PlainButtonStyle}">
+                        <TextBlock x:Uid="MenuSongs" FontSize="42" LineHeight="48" Style="{StaticResource TitleStyle}" />
+                    </Button>
+                    <Button Click="OnSearch" Padding="0,5" Style="{StaticResource PlainButtonStyle}">
+                        <TextBlock x:Uid="MenuSearch" FontSize="42" LineHeight="48" Style="{StaticResource TitleStyle}" />
+                    </Button>
+                </StackPanel>
+            </DataTemplate>
+        </HubSection>
+
+        <HubSection x:Uid="SectionNow">
+            <DataTemplate>
+                <Grid>
+                    <Button Click="OnNowPlaying" VerticalAlignment="Top" Style="{StaticResource PlainButtonStyle}"
+                            Visibility="{Binding HasTrack, Converter={StaticResource Visible}}">
+                        <StackPanel Width="300">
+                            <Border Width="300" Height="300" Background="{ThemeResource SurfaceBrush}">
+                                <Image common:Artwork.Url="{Binding NowImage}" Stretch="UniformToFill" />
+                            </Border>
+                            <TextBlock Text="{Binding NowTitle}" Margin="0,8,0,0" FontSize="28" LineHeight="34" Style="{StaticResource TitleStyle}" />
+                            <TextBlock Text="{Binding NowArtist}" Style="{StaticResource SubtleStyle}" />
+                            <TextBlock Text="{Binding NowDevice}" FontSize="16" Style="{StaticResource AccentStyle}" />
+                        </StackPanel>
+                    </Button>
+                    <StackPanel Visibility="{Binding HasTrack, Converter={StaticResource Visible}, ConverterParameter=not}">
+                        <TextBlock x:Uid="NothingPlays" Style="{StaticResource ParagraphStyle}" />
+                        <Button Click="OnDevices" Style="{StaticResource PlainButtonStyle}">
+                            <TextBlock x:Uid="ChooseDevice" FontSize="24" Style="{StaticResource AccentStyle}" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </DataTemplate>
+        </HubSection>
+
+        <HubSection x:Uid="SectionRecent">
+            <DataTemplate>
+                <GridView ItemsSource="{Binding Recent}" ItemTemplate="{StaticResource CoverTileTemplate}" SelectionMode="None"
+                          IsItemClickEnabled="True" ItemClick="OnCover">
+                    <GridView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </GridView.ItemsPanel>
+                </GridView>
+            </DataTemplate>
+        </HubSection>
+
+        <HubSection x:Uid="SectionPinned">
+            <DataTemplate>
+                <Grid>
+                    <GridView ItemsSource="{Binding Pinned}" ItemTemplate="{StaticResource CoverTileTemplate}" SelectionMode="None"
+                              IsItemClickEnabled="True" ItemClick="OnCover">
+                        <GridView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <ItemsWrapGrid Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </GridView.ItemsPanel>
+                    </GridView>
+                    <TextBlock x:Uid="NothingPinned" VerticalAlignment="Top" Style="{StaticResource ParagraphStyle}"
+                               Visibility="{Binding HasPinned, Converter={StaticResource Visible}, ConverterParameter=not}" />
+                </Grid>
+            </DataTemplate>
+        </HubSection>
+    </Hub>
+</common:PageBase>

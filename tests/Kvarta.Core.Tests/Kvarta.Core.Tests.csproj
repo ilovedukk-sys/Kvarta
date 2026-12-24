@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs on any computer with the .NET 8 SDK: dotnet test. The Windows Phone tools are not needed. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <NoWarn>CS1701;CS1702;xUnit1031</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Kvarta.Core/**/*.cs" Exclude="../../src/Kvarta.Core/Platform/**;../../src/Kvarta.Core/obj/**;../../src/Kvarta.Core/bin/**;../../src/Kvarta.Core/Properties/**" LinkBase="Core" />
+    <EmbeddedResource Include="../../src/Kvarta.Core/Resources/roots.pem" LogicalName="Kvarta.Core.roots.pem" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <!-- The same BouncyCastle version as on the phone, in its desktop build. -->
+    <PackageReference Include="Portable.BouncyCastle" Version="1.8.1" NoWarn="NU1701;NU1902;NU1903;NU1904" />
+    <!-- The phone uses 9.0.1, the last widely used build with a wpa81 profile. The test host requires 13. -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+  </ItemGroup>
+</Project>

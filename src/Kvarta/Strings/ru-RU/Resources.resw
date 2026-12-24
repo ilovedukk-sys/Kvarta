@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PluralRule" xml:space="preserve"><value>ru</value></data>
+  <data name="SectionCollection.Header" xml:space="preserve"><value>коллекция</value></data>
+  <data name="SectionNow.Header" xml:space="preserve"><value>сейчас</value></data>
+  <data name="SectionRecent.Header" xml:space="preserve"><value>недавнее</value></data>
+  <data name="SectionPinned.Header" xml:space="preserve"><value>закреплённое</value></data>
+  <data name="MenuPlaylists.Text" xml:space="preserve"><value>плейлисты</value></data>
+  <data name="MenuAlbums.Text" xml:space="preserve"><value>альбомы</value></data>
+  <data name="MenuArtists.Text" xml:space="preserve"><value>артисты</value></data>
+  <data name="MenuSongs.Text" xml:space="preserve"><value>песни</value></data>
+  <data name="MenuSearch.Text" xml:space="preserve"><value>поиск</value></data>
+  <data name="PivotPlaylists.Header" xml:space="preserve"><value>плейлисты</value></data>
+  <data name="PivotAlbums.Header" xml:space="preserve"><value>альбомы</value></data>
+  <data name="PivotArtists.Header" xml:space="preserve"><value>артисты</value></data>
+  <data name="PivotSongs.Header" xml:space="preserve"><value>песни</value></data>
+  <data name="PivotSingles.Header" xml:space="preserve"><value>синглы</value></data>
+  <data name="CollectionTitle.Title" xml:space="preserve"><value>КОЛЛЕКЦИЯ</value></data>
+  <data name="NothingPlays.Text" xml:space="preserve"><value>Сейчас ничего не играет. Откройте Spotify на компьютере, колонке или другом телефоне и выберите музыку здесь.</value></data>
+  <data name="NothingPlaysShort" xml:space="preserve"><value>ничего не играет</value></data>
+  <data name="ChooseDevice.Text" xml:space="preserve"><value>выбрать, где играть</value></data>
+  <data name="NothingPinned.Text" xml:space="preserve"><value>Здесь будут альбомы, артисты и плейлисты, которые вы закрепите.</value></data>
+  <data name="PlaysOn" xml:space="preserve"><value>играет: {0}</value></data>
+  <data name="PausedOn" xml:space="preserve"><value>пауза: {0}</value></data>
+  <data name="CommandSearch.Label" xml:space="preserve"><value>поиск</value></data>
+  <data name="CommandDevices.Label" xml:space="preserve"><value>устройства</value></data>
+  <data name="CommandRefresh.Label" xml:space="preserve"><value>обновить</value></data>
+  <data name="CommandRefreshIcon.Label" xml:space="preserve"><value>обновить</value></data>
+  <data name="CommandSettings.Label" xml:space="preserve"><value>настройки</value></data>
+  <data name="CommandPlay.Label" xml:space="preserve"><value>слушать</value></data>
+  <data name="CommandShuffle.Label" xml:space="preserve"><value>вперемешку</value></data>
+  <data name="CommandQueue.Label" xml:space="preserve"><value>очередь</value></data>
+  <data name="CommandArtist.Label" xml:space="preserve"><value>к артисту</value></data>
+  <data name="CommandPinToStart.Label" xml:space="preserve"><value>на начальный экран</value></data>
+  <data name="CommandSave" xml:space="preserve"><value>добавить</value></data>
+  <data name="CommandUnsave" xml:space="preserve"><value>убрать</value></data>
+  <data name="CommandFollow" xml:space="preserve"><value>подписаться</value></data>
+  <data name="CommandUnfollow" xml:space="preserve"><value>отписаться</value></data>
+  <data name="CommandPin" xml:space="preserve"><value>закрепить</value></data>
+  <data name="CommandUnpin" xml:space="preserve"><value>открепить</value></data>
+  <data name="MenuEnqueue" xml:space="preserve"><value>в очередь</value></data>
+  <data name="MenuSave" xml:space="preserve"><value>в коллекцию</value></data>
+  <data name="MenuAlbum" xml:space="preserve"><value>к альбому</value></data>
+  <data name="MenuArtist" xml:space="preserve"><value>к артисту</value></data>
+  <data name="Enqueued" xml:space="preserve"><value>Песня добавлена в очередь</value></data>
+  <data name="Saved" xml:space="preserve"><value>Песня добавлена в коллекцию</value></data>
+  <data name="NoPlaylists.Text" xml:space="preserve"><value>Плейлистов пока нет.</value></data>
+  <data name="NoAlbums.Text" xml:space="preserve"><value>Сохранённых альбомов пока нет.</value></data>
+  <data name="NoArtists.Text" xml:space="preserve"><value>Вы пока ни на кого не подписаны.</value></data>
+  <data name="NoSongs.Text" xml:space="preserve"><value>Любимых песен пока нет.</value></data>
+  <data name="NoArtistAlbums.Text" xml:space="preserve"><value>Альбомов нет.</value></data>
+  <data name="NoArtistSingles.Text" xml:space="preserve"><value>Синглов нет.</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>песня, артист или альбом</value></data>
+  <data name="NothingFound1.Text" xml:space="preserve"><value>Ничего не нашлось.</value></data>
+  <data name="NothingFound2.Text" xml:space="preserve"><value>Ничего не нашлось.</value></data>
+  <data name="NothingFound3.Text" xml:space="preserve"><value>Ничего не нашлось.</value></data>
+  <data name="NothingFound4.Text" xml:space="preserve"><value>Ничего не нашлось.</value></data>
+  <data name="KindAlbum" xml:space="preserve"><value>АЛЬБОМ</value></data>
+  <data name="KindPlaylist" xml:space="preserve"><value>ПЛЕЙЛИСТ</value></data>
+  <data name="SongsOne" xml:space="preserve"><value>{0} песня</value></data>
+  <data name="SongsFew" xml:space="preserve"><value>{0} песни</value></data>
+  <data name="SongsMany" xml:space="preserve"><value>{0} песен</value></data>
+  <data name="HiddenPlaylist.Text" xml:space="preserve"><value>Spotify не показывает другим приложениям список песен этого плейлиста, но слушать его можно.</value></data>
+  <data name="NextSong" xml:space="preserve"><value>дальше: {0}</value></data>
+  <data name="ButtonPrevious.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>назад</value></data>
+  <data name="ButtonPlay.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>пауза или воспроизведение</value></data>
+  <data name="ButtonNext.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>дальше</value></data>
+  <data name="ButtonShuffle.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>вперемешку</value></data>
+  <data name="ButtonRepeat.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>повтор</value></data>
+  <data name="ScreenStaysOn" xml:space="preserve"><value>не гасить экран</value></data>
+  <data name="ScreenMayTurnOff" xml:space="preserve"><value>разрешить гасить экран</value></data>
+  <data name="QueueTitle.Text" xml:space="preserve"><value>очередь</value></data>
+  <data name="QueueEmpty.Text" xml:space="preserve"><value>Очередь пуста.</value></data>
+  <data name="DevicesTitle.Text" xml:space="preserve"><value>где играть</value></data>
+  <data name="VolumeLabel.Text" xml:space="preserve"><value>громкость</value></data>
+  <data name="DevicesHint.Text" xml:space="preserve"><value>Нет нужного устройства? Откройте на нём Spotify, войдите в тот же аккаунт и нажмите «обновить».</value></data>
+  <data name="DeviceComputer" xml:space="preserve"><value>компьютер</value></data>
+  <data name="DeviceSmartphone" xml:space="preserve"><value>телефон</value></data>
+  <data name="DeviceSpeaker" xml:space="preserve"><value>колонка</value></data>
+  <data name="DeviceTV" xml:space="preserve"><value>телевизор</value></data>
+  <data name="DeviceTablet" xml:space="preserve"><value>планшет</value></data>
+  <data name="DeviceGameConsole" xml:space="preserve"><value>игровая приставка</value></data>
+  <data name="DeviceCastVideo" xml:space="preserve"><value>Chromecast</value></data>
+  <data name="DeviceCastAudio" xml:space="preserve"><value>Chromecast Audio</value></data>
+  <data name="DeviceAVR" xml:space="preserve"><value>ресивер</value></data>
+  <data name="DeviceSTB" xml:space="preserve"><value>ТВ-приставка</value></data>
+  <data name="DeviceAudioDongle" xml:space="preserve"><value>аудиоадаптер</value></data>
+  <data name="DeviceAutomobile" xml:space="preserve"><value>автомобиль</value></data>
+  <data name="WelcomeText.Text" xml:space="preserve"><value>Kvarta управляет вашей музыкой в Spotify. Звук идёт на компьютере, колонке или другом телефоне, где открыт Spotify. Нужна подписка Premium.</value></data>
+  <data name="WelcomeStep1.Text" xml:space="preserve"><value>1. На компьютере запустите start.cmd из папки tools\pairing.</value></data>
+  <data name="WelcomeStep2.Text" xml:space="preserve"><value>2. Войдите в Spotify на открывшейся странице.</value></data>
+  <data name="WelcomeStep3.Text" xml:space="preserve"><value>3. Наведите камеру телефона на код.</value></data>
+  <data name="ScanButton.Content" xml:space="preserve"><value>сканировать код</value></data>
+  <data name="WifiButton.Content" xml:space="preserve"><value>передать по Wi-Fi</value></data>
+  <data name="ScanHint.Text" xml:space="preserve"><value>Наведите камеру на код на экране компьютера. Подержите телефон неподвижно секунду-другую.</value></data>
+  <data name="WifiTitle.Text" xml:space="preserve"><value>по Wi-Fi</value></data>
+  <data name="WifiText.Text" xml:space="preserve"><value>На странице входа откройте «Передать по Wi-Fi» и введите адрес и код. Телефон и компьютер должны быть в одной сети.</value></data>
+  <data name="WifiAddressLabel.Text" xml:space="preserve"><value>адрес телефона</value></data>
+  <data name="WifiCodeLabel.Text" xml:space="preserve"><value>код</value></data>
+  <data name="WifiOff" xml:space="preserve"><value>нет Wi-Fi</value></data>
+  <data name="SettingsTitle.Title" xml:space="preserve"><value>НАСТРОЙКИ</value></data>
+  <data name="PivotPlayer.Header" xml:space="preserve"><value>плеер</value></data>
+  <data name="PivotAccount.Header" xml:space="preserve"><value>аккаунт</value></data>
+  <data name="PivotAbout.Header" xml:space="preserve"><value>о программе</value></data>
+  <data name="SwitchScreen.Header" xml:space="preserve"><value>Не гасить экран в плеере</value></data>
+  <data name="SwitchLock.Header" xml:space="preserve"><value>Кнопки на экране блокировки</value></data>
+  <data name="LockText.Text" xml:space="preserve"><value>Экспериментально. Телефон будет в фоне проигрывать тишину: батарея сядет быстрее, а другая музыка на телефоне остановится. Через 10 минут паузы кнопки исчезнут сами.</value></data>
+  <data name="SignOutButton.Content" xml:space="preserve"><value>выйти</value></data>
+  <data name="SignInExpires" xml:space="preserve"><value>Вход действует до {0}. Потом Spotify попросит войти ещё раз.</value></data>
+  <data name="Version" xml:space="preserve"><value>версия {0}</value></data>
+  <data name="AboutText.Text" xml:space="preserve"><value>Независимое приложение. Не связано со Spotify AB и не одобрено ею. Данные о музыке и обложки предоставляет Spotify.</value></data>
+  <data name="LicensesText.Text" xml:space="preserve"><value>Использует Bouncy Castle (MIT), Json.NET (MIT) и ZXing.Net (Apache 2.0).</value></data>
+  <data name="ErrorNetwork" xml:space="preserve"><value>Нет связи со Spotify. Проверьте интернет.</value></data>
+  <data name="ErrorClock" xml:space="preserve"><value>Проверьте дату и время на телефоне: из-за них не удаётся безопасно подключиться.</value></data>
+  <data name="ErrorCertificate" xml:space="preserve"><value>Сервер не подтвердил, что он принадлежит Spotify. Попробуйте другую сеть.</value></data>
+  <data name="ErrorPremium" xml:space="preserve"><value>Для управления музыкой нужна подписка Spotify Premium.</value></data>
+  <data name="ErrorNoDevice" xml:space="preserve"><value>Нет устройства, на котором можно играть.</value></data>
+  <data name="ErrorNotAllowed" xml:space="preserve"><value>Spotify не разрешает это действие сейчас.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Этого больше нет в Spotify.</value></data>
+  <data name="ErrorServer" xml:space="preserve"><value>У Spotify неполадки. Попробуйте чуть позже.</value></data>
+  <data name="ErrorTooMany" xml:space="preserve"><value>Слишком много запросов. Spotify просит подождать, минут: {0}.</value></data>
+  <data name="ErrorOther" xml:space="preserve"><value>Не получилось: {0}</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>Эта песня недоступна в Spotify.</value></data>
+  <data name="ErrorSignInEnded" xml:space="preserve"><value>Вход закончился. Войдите в Spotify ещё раз.</value></data>
+  <data name="ErrorDeviceLocked" xml:space="preserve"><value>Этим устройством нельзя управлять из других приложений.</value></data>
+  <data name="ErrorCamera" xml:space="preserve"><value>Камера недоступна. Попробуйте передать вход по Wi-Fi.</value></data>
+  <data name="ErrorOtherCode" xml:space="preserve"><value>Это другой QR-код. Нужен код со страницы Kvarta.</value></data>
+</root>
