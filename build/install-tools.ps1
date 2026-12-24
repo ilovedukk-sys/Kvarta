@@ -4,17 +4,24 @@ $ErrorActionPreference = 'Stop'
 $url = 'https://go.microsoft.com/fwlink/?LinkId=615448'
 $expected = 7617847296
 $temp = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { $env:TEMP }
-$iso = Join-Path $temp 'vs2015.3.iso'
+$packages = Join-Path $temp 'wp81-packages'
 
-if (-not (Test-Path $iso) -or (Get-Item $iso).Length -ne $expected) {
+# The image takes 7.6 GB, the parts needed here about 5% of it. They are kept for the next build.
+if (-not (Test-Path $packages)) {
+    $iso = Join-Path $temp 'vs2015.3.iso'
     Write-Host 'Downloading the Visual Studio 2015 image from Microsoft...'
     curl.exe --location --fail --silent --show-error --retry 5 --output $iso $url
     if ($LASTEXITCODE -ne 0) { throw 'The download failed' }
-}
-if ((Get-Item $iso).Length -ne $expected) { throw 'The image has an unexpected size' }
+    if ((Get-Item $iso).Length -ne $expected) { throw 'The image has an unexpected size' }
 
-$drive = (Mount-DiskImage $iso -PassThru | Get-Volume).DriveLetter
-$packages = "${drive}:\packages"
+    $drive = (Mount-DiskImage $iso -PassThru | Get-Volume).DriveLetter
+    foreach ($folder in 'Win81_SDK', 'WindowsPhone81SDK', 'communitycore\Setup', 'PhoneAddon\ProfessionalCore', 'PhoneAddon\ProfessionalCoreRes\enu') {
+        New-Item (Split-Path (Join-Path $packages $folder)) -ItemType Directory -Force | Out-Null
+        Copy-Item "${drive}:\packages\$folder" (Join-Path $packages $folder) -Recurse
+    }
+    Dismount-DiskImage $iso | Out-Null
+    Remove-Item $iso
+}
 
 function Assert-Microsoft([string]$file) {
     $signature = Get-AuthenticodeSignature $file
@@ -71,6 +78,3 @@ Install-Package 'WindowsPhone81SDK\WindowsPhoneSdk-ARM.msi'
 Copy-MSBuildFiles 'communitycore\Setup\vs_communitycore.msi'
 Copy-MSBuildFiles 'PhoneAddon\ProfessionalCore\phoneaddon_professionalcore.msi'
 Copy-MSBuildFiles 'PhoneAddon\ProfessionalCoreRes\enu\phoneaddon_professionalcoreres.msi'
-
-Dismount-DiskImage $iso | Out-Null
-Remove-Item $iso
