@@ -1,0 +1,61 @@
+# Installs what is needed to build for Windows Phone 8.1 on a clean Windows machine,
+# taken from the official Visual Studio 2015 Update 3 image. Takes only the build parts, not the whole IDE.
+$ErrorActionPreference = 'Stop'
+$url = 'https://go.microsoft.com/fwlink/?LinkId=615448'
+$expected = 7617847296
+$temp = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { $env:TEMP }
+$iso = Join-Path $temp 'vs2015.3.iso'
+
+if (-not (Test-Path $iso) -or (Get-Item $iso).Length -ne $expected) {
+    Write-Host 'Downloading the Visual Studio 2015 image from Microsoft...'
+    curl.exe --location --fail --silent --show-error --retry 5 --output $iso $url
+    if ($LASTEXITCODE -ne 0) { throw 'The download failed' }
+}
+if ((Get-Item $iso).Length -ne $expected) { throw 'The image has an unexpected size' }
+
+$drive = (Mount-DiskImage $iso -PassThru | Get-Volume).DriveLetter
+$packages = "${drive}:\packages"
+
+function Assert-Microsoft([string]$file) {
+    $signature = Get-AuthenticodeSignature $file
+    if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+        throw "$file is not signed by Microsoft: $($signature.Status)"
+    }
+}
+
+function Install-Package([string]$path) {
+    $file = Join-Path $packages $path
+    Assert-Microsoft $file
+    $log = Join-Path $temp ((Split-Path $path -Leaf) + '.log')
+    $run = Start-Process msiexec.exe -Wait -PassThru -ArgumentList "/i `"$file`" /qn /norestart /l*v `"$log`""
+    Write-Host ("{0,6}  {1}" -f $run.ExitCode, $path)
+    if ($run.ExitCode -notin 0, 1638, 3010) {
+        Select-String -Path $log -Pattern 'Return value 3', 'error \d{4}' -Context 6, 0 | Select-Object -First 3 | Out-Host
+        throw "Could not install $path"
+    }
+}
+
+# Unpacks a package without installing it and takes its MSBuild files.
+function Copy-MSBuildFiles([string]$path) {
+    $file = Join-Path $packages $path
+    Assert-Microsoft $file
+    $target = Join-Path $temp ('unpacked-' + [IO.Path]::GetFileNameWithoutExtension($path))
+    $run = Start-Process msiexec.exe -Wait -PassThru -ArgumentList "/a `"$file`" /qn TARGETDIR=`"$target`""
+    if ($run.ExitCode -ne 0) { throw "Could not unpack $path ($($run.ExitCode))" }
+    $source = Get-ChildItem $target -Recurse -Directory -Filter MSBuild | Select-Object -First 1
+    Copy-Item (Join-Path $source.FullName '*') "${env:ProgramFiles(x86)}\MSBuild" -Recurse -Force
+    Write-Host "copied  $path"
+}
+
+Install-Package 'BuildTools_MSBuild_x86\BuildTools_MSBuild.msi'
+Install-Package 'BuildTools_MSBuildResMsi_x86\BuildTools_MSBuildResMsi.msi'
+Install-Package 'Win81_SDK\Windows Software Development Kit for Windows Store Apps-x86_en-us.msi'
+Install-Package 'WindowsPhone81SDK\WindowsPhoneSdk-Desktop.msi'
+Install-Package 'WindowsPhone81SDK\WindowsPhoneSdk-x86.msi'
+Install-Package 'WindowsPhone81SDK\WindowsPhoneSdk-ARM.msi'
+Copy-MSBuildFiles 'communitycore\Setup\vs_communitycore.msi'
+Copy-MSBuildFiles 'PhoneAddon\ProfessionalCore\phoneaddon_professionalcore.msi'
+Copy-MSBuildFiles 'PhoneAddon\ProfessionalCoreRes\enu\phoneaddon_professionalcoreres.msi'
+
+Dismount-DiskImage $iso | Out-Null
+Remove-Item $iso

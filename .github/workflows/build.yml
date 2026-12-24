@@ -1,0 +1,55 @@
+name: build
+
+on:
+  push:
+    branches: [main, ci-build]
+    paths-ignore: ['**.md', 'docs/**', 'licenses/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test tests/Kvarta.Core.Tests
+
+  phone:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Windows Phone 8.1 tools
+        shell: pwsh
+        run: ./build/install-tools.ps1
+
+      - name: Build
+        shell: pwsh
+        run: |
+          $msbuild = "${env:ProgramFiles(x86)}\MSBuild\14.0\Bin\MSBuild.exe"
+          foreach ($platform in 'ARM', 'x86') {
+            & $msbuild Kvarta.sln /nologo /v:m /p:Configuration=Release "/p:Platform=$platform" /p:VisualStudioVersion=14.0 /p:AppxBundle=Never /flp:v=n | Tee-Object build.txt
+            if ($LASTEXITCODE -ne 0) {
+              Select-String build.txt -Pattern ': (fatal )?error ' | ForEach-Object { $_.Line.Trim() } | Sort-Object -Unique | Select-Object -First 15 | ForEach-Object { "::error::$_" }
+              exit 1
+            }
+          }
+
+      - name: Collect packages
+        shell: pwsh
+        run: |
+          New-Item out -ItemType Directory | Out-Null
+          Get-ChildItem src/Kvarta -Recurse -Filter *.appx | Where-Object FullName -NotMatch 'Dependencies' | Copy-Item -Destination out
+          Get-ChildItem out | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kvarta
+          path: out
+          if-no-files-found: error
